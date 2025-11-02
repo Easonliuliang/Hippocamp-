@@ -1,0 +1,19 @@
+name: CI (minimal)
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  sanity-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Print repo info
+        run: |
+          echo "✅ CI is working!"
+          echo "Commit: $GITHUB_SHA"
+          echo "Ref: $GITHUB_REF"
