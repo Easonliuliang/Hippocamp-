@@ -1,0 +1,39 @@
+name: Tauri Build (macOS)
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, feat/**, chore/**, fix/** ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+      - name: Install frontend deps
+        run: |
+          npm ci
+          npm -C app ci || true
+          npm -C web ci || true
+      - name: Build Next static (app/)
+        run: |
+          if [ -d app ]; then
+            npm -C app run build
+          fi
+      - name: Tauri build
+        run: npm run tauri:build
+      - name: Upload bundles
+        uses: actions/upload-artifact@v4
+        with:
+          name: tauri-bundles-macos
+          if-no-files-found: warn
+          path: |
+            src-tauri/target/**/release/bundle/**
