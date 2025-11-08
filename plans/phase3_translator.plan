@@ -1,0 +1,15 @@
+You are operating on AETHER OS.
+Goal: Local API proxy with RAG pre-injection, multi-model config, safety.
+
+Scope
+1) Axum POST /v1/chat -> upstream.
+2) Recall(query)->context; inject template.
+3) Multi-model config; rate limit; redact logs; protect secrets.
+4) E2E tests for context improvement.
+5) Vector store snapshots + rollback CLI.
+
+Validation
+- cargo build -q
+- cargo test -q
+Commit
+feat(proxy): RAG-injected API proxy + snapshot/rollback tooling

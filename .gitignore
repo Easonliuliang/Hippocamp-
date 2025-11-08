@@ -1,0 +1,17 @@
+# Generated/temporary files
+target/
+node_modules/
+dist/
+logs/
+
+# Python virtual environments
+venv/
+.venv/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Environment configs
+.env
+.env.local

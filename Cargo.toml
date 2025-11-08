@@ -1,0 +1,37 @@
+[package]
+name = "hippocamp"
+version = "0.1.0"
+edition = "2021"
+description = "Sovereign memory engine core for AETHER OS."
+license = "MIT"
+authors = ["Hippocamp Contributors"]
+
+[lib]
+name = "hippocamp"
+path = "src/lib.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+notify = "6"
+crossbeam-channel = "0.5"
+sha2 = "0.10"
+axum = { version = "0.7", features = ["json"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+reqwest = { version = "0.11", features = ["json", "gzip"] }
+serde_json = "1"
+tower = { version = "0.4", features = ["util"] }
+tracing = "0.1"
+secrecy = "0.8"
+thiserror = "1"
+clap = { version = "4", features = ["derive"] }
+http-body-util = "0.1"
+async-trait = "0.1"
+time = { version = "0.3", features = ["formatting", "macros"] }
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+tempfile = "3"
+
+[[bench]]
+name = "memory"
+harness = false

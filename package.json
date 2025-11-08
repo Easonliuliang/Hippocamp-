@@ -1,0 +1,21 @@
+{
+  "name": "hippocamp",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix web run build",
+    "dev": "npm --prefix web run dev",
+    "lint": "npm --prefix web run lint",
+    "test": "npm --prefix web run test",
+    "tauri:dev": "TAURI_CAPABILITIES=default,dev tauri dev",
+    "tauri:build": "tauri build",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.3",
+    "figma-mcp": "^0.1.4"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "~2.5.0"
+  }
+}

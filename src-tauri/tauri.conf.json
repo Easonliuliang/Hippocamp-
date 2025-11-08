@@ -1,0 +1,30 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Hippocamp",
+  "version": "0.1.0",
+  "identifier": "com.aether.hippocamp",
+  "build": {
+    "beforeBuildCommand": "cd ../app && npm ci && npm run build",
+    "frontendDist": "../app/out",
+    "devUrl": "http://localhost:3000"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Hippocamp Memory Console",
+        "width": 1200,
+        "height": 800
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' tauri:; img-src 'self' data: tauri:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' tauri:",
+      "capabilities": [
+        "default"
+      ]
+    }
+  },
+  "bundle": {
+    "active": true
+  },
+  "plugins": {}
+}

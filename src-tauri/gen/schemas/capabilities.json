@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"Production capabilities for Hippocamp","local":true,"permissions":["core:default"]},"dev":{"identifier":"dev","description":"Relaxed dev capabilities for localhost","local":true,"permissions":["core:default"]}}

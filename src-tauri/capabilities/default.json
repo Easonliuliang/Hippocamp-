@@ -1,0 +1,8 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json#/definitions/Capability",
+  "identifier": "default",
+  "description": "Production capabilities for Hippocamp",
+  "permissions": [
+    "core:default"
+  ]
+}

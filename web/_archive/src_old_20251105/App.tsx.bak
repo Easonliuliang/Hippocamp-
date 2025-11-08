@@ -1,0 +1,15 @@
+import React from "react";
+import { Toaster } from "@/components/Toast";
+import I18nProvider from "./i18n";
+import MemoryBrowser from "./features/memory-browser/MemoryBrowser";
+
+export default function App() {
+  return (
+    <>
+      <I18nProvider>
+        <MemoryBrowser />
+      </I18nProvider>
+      <Toaster position="bottom-right" richColors />
+    </>
+  );
+}

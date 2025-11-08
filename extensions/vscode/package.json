@@ -1,0 +1,52 @@
+{
+  "name": "hippocamp-vscode",
+  "displayName": "Hippocamp",
+  "description": "Hippocamp backup and snapshot helpers for VS Code.",
+  "version": "0.1.0",
+  "publisher": "hippocamp",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:hippocamp.triggerBackup",
+    "onCommand:hippocamp.importSnapshot"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "hippocamp.triggerBackup",
+        "title": "Hippocamp: Trigger Backup",
+        "category": "Hippocamp"
+      },
+      {
+        "command": "hippocamp.importSnapshot",
+        "title": "Hippocamp: Import Snapshot",
+        "category": "Hippocamp"
+      }
+    ],
+    "configuration": {
+      "title": "Hippocamp",
+      "properties": {
+        "hippocamp.backupDirectory": {
+          "type": "string",
+          "default": "",
+          "description": "Directory where Hippocamp snapshots should be stored (defaults to ~/.hippocamp/backups)."
+        },
+        "hippocamp.storePath": {
+          "type": "string",
+          "default": "",
+          "description": "Memory store path passed to memory_cli (defaults to ~/.hippocamp/memory_store.json)."
+        },
+        "hippocamp.cargoBinary": {
+          "type": "string",
+          "default": "cargo",
+          "description": "Cargo executable used to invoke memory_cli."
+        }
+      }
+    }
+  }
+}

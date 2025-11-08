@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "source": "V0 Workspace Console · token sync",
+    "updatedAt": "2025-11-06T03:24:45Z"
+  },
+  "colors": {
+    "theme": {
+      "dark": {
+        "background": "#05080C",
+        "foreground": "#EDF4FF",
+        "card": "#070B13",
+        "cardForeground": "#F5FAFF",
+        "popover": "#070B13",
+        "popoverForeground": "#F5FAFF",
+        "primary": "#3E8BFF",
+        "primaryForeground": "#05080C",
+        "secondary": "#101826",
+        "secondaryForeground": "#E0ECFF",
+        "muted": "#0D1421",
+        "mutedForeground": "#7588A7",
+        "accent": "#0F1D2F",
+        "accentForeground": "#95C9FF",
+        "destructive": "#FF4D5E",
+        "destructiveForeground": "#05080C",
+        "border": "#1B2432",
+        "input": "#1B2432",
+        "ring": "#2C73FF",
+        "sidebar": "#060910",
+        "sidebarForeground": "#EBF2FF",
+        "sidebarPrimary": "#2F6BE9",
+        "sidebarPrimaryForeground": "#EBF2FF",
+        "sidebarAccent": "#0F1D35",
+        "sidebarAccentForeground": "#54A7FF",
+        "sidebarBorder": "#1B2432",
+        "sidebarRing": "#2F6BE9",
+        "chart1": "#2F6BE9",
+        "chart2": "#54A7FF",
+        "chart3": "#54FFC5",
+        "chart4": "#FFC54D",
+        "chart5": "#FF7FAE"
+      }
+    },
+    "background": {
+      "base": "oklch(0.145 0 0)",
+      "soft": "oklch(0.205 0 0)",
+      "glass": "color-mix(in oklab, oklch(0.145 0 0) 65%, transparent)",
+      "panel": "color-mix(in oklab, oklch(0.205 0 0) 72%, transparent)",
+      "glow-red": "color-mix(in oklab, oklch(0.396 0.141 25.723) 38%, transparent)",
+      "glow-cyan": "color-mix(in oklab, oklch(0.488 0.243 264.376) 42%, transparent)"
+    },
+    "surface": {
+      "card": "oklch(0.145 0 0)",
+      "card-strong": "oklch(0.205 0 0)",
+      "stroke": "oklch(0.269 0 0)",
+      "stroke-strong": "oklch(0.439 0 0)"
+    },
+    "text": {
+      "primary": "oklch(0.985 0 0)",
+      "secondary": "oklch(0.708 0 0)",
+      "muted": "oklch(0.556 0 0)",
+      "brand": "oklch(0.488 0.243 264.376)",
+      "danger": "oklch(0.637 0.237 25.331)"
+    },
+    "brand": {
+      "primary": "oklch(0.488 0.243 264.376)",
+      "primary-strong": "color-mix(in oklab, oklch(0.488 0.243 264.376) 70%, oklch(0.985 0 0) 30%)",
+      "primary-soft": "color-mix(in oklab, oklch(0.488 0.243 264.376) 20%, transparent)",
+      "accent-magenta": "oklch(0.627 0.265 303.9)",
+      "accent-lime": "oklch(0.645 0.246 16.439)"
+    },
+    "sidebar": {
+      "background": "oklch(0.205 0 0)",
+      "foreground": "oklch(0.985 0 0)",
+      "primary": "oklch(0.488 0.243 264.376)",
+      "primary-foreground": "oklch(0.985 0 0)",
+      "accent": "oklch(0.269 0 0)",
+      "accent-foreground": "oklch(0.985 0 0)",
+      "border": "oklch(0.269 0 0)",
+      "ring": "oklch(0.439 0 0)"
+    },
+    "charts": {
+      "1": "oklch(0.488 0.243 264.376)",
+      "2": "oklch(0.696 0.17 162.48)",
+      "3": "oklch(0.769 0.188 70.08)",
+      "4": "oklch(0.627 0.265 303.9)",
+      "5": "oklch(0.645 0.246 16.439)"
+    }
+  },
+  "typography": {
+    "sans": ["'Inter'", "'Helvetica Neue'", "Arial", "sans-serif"],
+    "display": ["'Space Grotesk'", "'Inter'", "system-ui", "sans-serif"],
+    "mono": ["'JetBrains Mono'", "ui-monospace", "SFMono-Regular"]
+  },
+  "fontSizes": {
+    "12": "0.75rem",
+    "14": "0.875rem",
+    "16": "1rem",
+    "20": "1.25rem",
+    "24": "1.5rem",
+    "32": "2rem"
+  },
+  "radii": {
+    "sm": "0.5rem",
+    "md": "0.75rem",
+    "lg": "1rem",
+    "pill": "999px"
+  },
+  "shadows": {
+    "panel": "0 32px 88px rgba(4, 8, 16, 0.42)",
+    "glow-blue": "0 0 60px rgba(82, 174, 255, 0.45)",
+    "glow-magenta": "0 0 48px rgba(234, 62, 131, 0.4)"
+  },
+  "spacing": {
+    "4": "0.25rem",
+    "8": "0.5rem",
+    "12": "0.75rem",
+    "16": "1rem",
+    "24": "1.5rem",
+    "32": "2rem",
+    "40": "2.5rem",
+    "48": "3rem"
+  }
+}

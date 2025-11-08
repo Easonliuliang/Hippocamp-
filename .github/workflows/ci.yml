@@ -1,4 +1,4 @@
-name: CI (minimal)
+name: CI
 
 on:
   pull_request:
@@ -6,14 +6,85 @@ on:
     branches: [ main ]
 
 jobs:
-  sanity-check:
+  rust:
+    name: Rust Checks
     runs-on: ubuntu-latest
+    env:
+      CARGO_TERM_COLOR: always
     steps:
-      - name: Checkout code
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Print repo info
-        run: |
-          echo "✅ CI is working!"
-          echo "Commit: $GITHUB_SHA"
-          echo "Ref: $GITHUB_REF"
+      - name: Cache cargo artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: cargo-${{ runner.os }}-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            cargo-${{ runner.os }}-
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Rustfmt
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --all-targets --all-features -D warnings
+
+      - name: Tests
+        run: cargo test --all-features
+
+      - name: Benchmarks
+        run: cargo bench --bench memory -- --warm-up-time 0.5 --measurement-time 0.5
+
+      - name: Setup Node for tooling
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Enforce performance budgets
+        run: node scripts/check_bench.js
+
+      - name: Upload criterion artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: criterion-report
+          path: target/criterion
+
+  web:
+    name: Web Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Install web dependencies
+        run: npm ci --prefix web
+
+      - name: Lint (web)
+        run: npm run lint
+
+      - name: Unit tests (web)
+        run: npm run test
+
+      - name: Build front-end bundle
+        run: npm run build

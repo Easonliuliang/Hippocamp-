@@ -1,0 +1,15 @@
+You are operating on AETHER OS.
+Goal: UX polish, import/export/backup, VS Code hooks, CI/CD.
+
+Scope
+1) Memory Browser: filters, source trace, i18n.
+2) Import/Export + scheduled backup; recovery doc.
+3) VS Code extension scaffold.
+4) CI: fmt/clippy/test/lint/e2e/bench; perf report; fail on regression.
+5) README/AGENTS synced; badges.
+
+Validation
+- npm run -s lint && npm run -s build
+- cargo fmt --check && cargo clippy -D warnings && cargo test -q
+Commit
+feat(ux+ci): memory browser, backup, vscode hooks, full CI with perf gates

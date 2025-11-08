@@ -1,0 +1,15 @@
+You are operating on AETHER OS.
+Goal: Add file watcher to auto ingest changes with adapters, dedupe/throttle/batch.
+
+Scope
+1) notify watcher service.
+2) Adapters: md/txt/code -> normalized text.
+3) Dedupe by content hash; throttle bursts; batch remember.
+4) Integration tests continuous writes; teardown clean.
+5) Web UI: observer status, latest ingests, pause/resume.
+
+Validation
+- cargo test -q
+- npm run -s build
+Commit
+feat(observer): filesystem watcher with adapters, dedupe/throttle/batch

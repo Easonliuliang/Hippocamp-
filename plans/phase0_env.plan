@@ -1,0 +1,17 @@
+You are operating on AETHER OS (Rust + Tauri + React).
+Goal: Bootstrap env, baseline docs, perf baseline scripts.
+
+Scope
+1) Create .env.example with placeholders; ensure .gitignore covers .env.
+2) Add scripts/dev_setup.sh: install Rust stable, Node >=18, Tauri deps (macOS).
+3) Add scripts/prewarm.sh: npm install, cargo fetch; print versions.
+4) Update README: repo setup, env, run dev/build, troubleshooting.
+5) Add benches/ with Criterion skeleton (memory write/recall).
+6) Add tests/fixtures/workspaces/sample-*/ minimal redacted examples.
+
+Validation
+- bash scripts/dev_setup.sh --check
+- bash scripts/prewarm.sh
+- cargo test -q
+Commit
+chore(env): bootstrap env, baseline docs and perf scaffolding

@@ -1,0 +1,18 @@
+You are operating on AETHER OS (Rust core + Tauri + Web).
+Goal: Implement v0.1 manual memory engine (vectorize/store/recall) + UI hooks.
+
+Scope
+1) Create src/memory/{engine.rs,types.rs,store.rs,vectorize.rs}.
+   - Engine::remember(text, meta) -> id
+   - Engine::recall(query, k) -> Vec<ResultItem>
+   - In-memory store + trait Storage, simple cosine similarity.
+2) Add unit tests covering vectorize/insert/recall/topk and edge cases.
+3) Tauri (src-tauri/): add commands remember(text,meta), recall(query,k).
+4) Web: minimal form for remember/recall; show list.
+5) Docs: manual E2E steps; record first perf baseline.
+
+Validation
+- cargo test -q
+- npm run -s build
+Commit
+feat(memory): v0.1 manual engine + tauri commands + basic web ui
